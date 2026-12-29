@@ -171,6 +171,12 @@ alter table historicos
 	add constraint chk_historicos_status
 		check (status in ('recebido', 'em preparo', 'a caminho', 'entregue', 'cancelado'));
 
+-- adiciona a coluna de status à tabela pedidos
+alter table pedidos
+	add column status varchar(80) not null default 'recebido',
+	add constraint chk_pedidos_status
+		check (status in ('recebido', 'em preparo', 'a caminho', 'entregue', 'cancelado'));
+
 
 -- insercao de dados (dml)
 
