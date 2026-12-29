@@ -145,8 +145,49 @@ create table if not exists historicos (
 		on delete restrict
 );
 
+-- esquecemos de definir as fk's em pratos_pedidos. tambem foi adicionada verficiacao da quantidade de pratos
+alter table pratos_pedidos
+	add constraint fk_pratos_pratos_pedidos
+		foreign key (prato_id) references pratos(id) on delete restrict,
+	add constraint fk_pedidos_pratos_pedidos
+		foreign key (pedido_id) references pedidos(id) on delete cascade,
+	add constraint chk_pratos_pedidos_quantidade
+		check (quantidade > 0);
+
+-- verifica se o valor da tarifca é maior que 0
+alter table pedidos
+	add constraint chk_pedidos_tarifa
+		check (tarifa >= 0);
+
+-- conserta a regra de negocio (antes permitia nota 0) e altera a relaçao avaliaçao - pedido pra 1:1
+alter table avaliacoes
+	drop column valor,
+	add column valor integer not null check (valor >= 1 and valor <= 5),
+	add constraint uq_avaliacoes_pedido unique (pedido_id);
+
+-- adiciona restricoes a tabela de historicos
+alter table historicos
+	add constraint chk_historicos_valores
+		check (preco_atual > 0 and tarifa >= 0),
+	add constraint chk_historicos_status
+		check (status in ('recebido', 'em preparo', 'a caminho', 'entregue', 'cancelado'));
+
 
 -- insercao de dados (dml)
+
+-- apagando todos os dados existentes para testar a inserção
+truncate table
+	avaliacoes,
+	historicos,
+	pratos_pedidos,
+	pedidos,
+	enderecos,
+	clientes,
+	entregadores,
+	pratos,
+	categorias,
+	restaurantes
+restart identity cascade;
 
 -- consultas (c1 a c8 + view + indice)
 
