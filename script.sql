@@ -1,5 +1,4 @@
 -- criacao das tabelas (ddl)
-create database serraentrega;
 
 create table if not exists restaurantes (
 	id serial primary key,
@@ -51,8 +50,6 @@ create table if not exists clientes (
 	email varchar(160) not null unique
 );
 
-drop table if exists enderecos;
-
 create table if not exists enderecos (
 	id serial primary key,
 	bairro varchar(80) not null,
@@ -67,7 +64,7 @@ create table if not exists enderecos (
 		on delete cascade
 );
 
-
+alter table if exists pedidos drop column if exists cliente_id; 
 create table if not exists pedidos (
 	id serial primary key,
 	entregador_id integer,
@@ -80,11 +77,6 @@ create table if not exists pedidos (
 		references entregadores(id)
 		on delete restrict,
 	
-	constraint fk_clientes_pedidos
-		foreign key (cliente_id)
-		references clientes(id)
-		on delete restrict,
-		
 	constraint fk_enderecos_pedidos
 		foreign key (endereco_id)
 		references enderecos(id)
@@ -96,6 +88,7 @@ create table if not exists pedidos (
 		on delete restrict
 );
 
+
 -- adicionando soft delete em entregadores, clientes, pedidos e endereços para impedir a remoção de um pedido registrado
 alter table entregadores add column if not exists ativo bool not null default true;
 alter table clientes add column if not exists ativo bool not null default true;
@@ -103,7 +96,7 @@ alter table pedidos add column if not exists ativo bool not null default true;
 alter table enderecos add column if not exists ativo bool not null default true;
 
 
-create table pratos_pedidos (
+create table if not exists pratos_pedidos (
 	prato_id integer not null,
 	pedido_id integer not null,
 	preco_unitario decimal(10, 2) not null check (preco_unitario > 0),
@@ -113,6 +106,7 @@ create table pratos_pedidos (
 		primary key(prato_id, pedido_id)
 );
 
+alter table if exists avaliacoes  drop column if exists cliente_id; 
 create table if not exists avaliacoes (
 	id serial primary key,
 	pedido_id integer not null,
