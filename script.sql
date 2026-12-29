@@ -51,6 +51,8 @@ create table if not exists clientes (
 	email varchar(160) not null unique
 );
 
+drop table if exists enderecos;
+
 create table if not exists enderecos (
 	id serial primary key,
 	bairro varchar(80) not null,
@@ -65,13 +67,10 @@ create table if not exists enderecos (
 		on delete cascade
 );
 
--- indexacao para garantir que o cliente_id em pedidos pertenca tambem ao endereco correspondente
-create index idx_endereco_cliente on enderecos (id, cliente_id);
 
 create table if not exists pedidos (
 	id serial primary key,
 	entregador_id integer,
-	cliente_id integer not null,
 	endereco_id integer not null,
 	restaurante_id integer not null,
 	tarifa decimal(10, 2) not null,
