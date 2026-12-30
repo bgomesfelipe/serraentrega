@@ -188,6 +188,125 @@ truncate table
 	restaurantes
 restart identity cascade;
 
+insert into restaurantes (nome, endereco, telefone) values
+	('Sabor da Massa', 'Rua das Flores, 125 - Centro, Petrópolis - RJ', '2422331001'),
+	('Burger House', 'Av. Dom Pedro II, 450 - Centro, Petrópolis - RJ', '2422331002'),
+	('Temaki Oriental', 'Rua Teresa, 320 - Alto da Serra, Petrópolis - RJ', '2422331003'),
+	('Churrascaria Boi Nobre', 'Estrada União e Indústria, 1500 - Itaipava, Petrópolis - RJ', '2422331004'),
+	('Veggie Life', 'Rua do Imperador, 210 - Centro, Petrópolis - RJ', '2422331005'),
+	('Pizzaria Bella Napoli', 'Rua 16 de Março, 85 - Centro, Petrópolis - RJ', '2422331006'),
+	('Cantinho Mineiro', 'Rua Paulo Barbosa, 90 - Centro, Petrópolis - RJ', '2422331007'),
+	('Frango Crocante', 'Av. Koeler, 175 - Centro, Petrópolis - RJ', '2422331008'),
+	('Maré Alta Frutos do Mar', 'Estrada de Itaipava, 2200 - Itaipava, Petrópolis - RJ', '2422331009'),
+	('Taco Loco', 'Rua Mosela, 340 - Mosela, Petrópolis - RJ', '2422331010');
+
+insert into categorias (nome) values
+	('Massas'),
+	('Hamburgueria'),
+	('Comida Japonesa'),
+	('Churrascaria'),
+	('Comida Vegana'),
+	('Pizzaria'),
+	('Comida Mineira'),
+	('Frango e Frituras'),
+	('Frutos do Mar'),
+	('Comida Mexicana');
+
+insert into pratos (nome, categoria_id, preco_atual, restaurante_id) values
+	-- restaurante 1: Sabor da Massa
+	('Espaguete à Bolonhesa', 1, 32.90, 1),
+	('Lasanha à Quatro Queijos', 1, 39.90, 1),
+	('Fettuccine ao Molho Branco', 1, 35.00, 1),
+	('Nhoque ao Sugo', 1, 34.90, 1),
+	('Ravioli de Ricota', 1, 42.90, 1),
+
+	-- restaurante 2: Burger House
+	('Classic Burger', 2, 29.90, 2),
+	('Cheddar Bacon Burger', 2, 36.90, 2),
+	('Double Smash Burger', 2, 39.90, 2),
+	('Chicken Burger', 2, 31.90, 2),
+	('Veggie Burger', 2, 33.90, 2),
+
+	-- restaurante 3: Temaki Oriental
+	('Temaki de Salmão', 3, 28.90, 3),
+	('Combo Sushi 20 Peças', 3, 59.90, 3),
+	('Hot Roll', 3, 32.90, 3),
+	('Sashimi de Salmão', 3, 39.90, 3),
+	('Yakisoba de Frango', 3, 34.90, 3),
+
+	-- restaurante 4: Churrascaria Boi Nobre
+	('Picanha na Brasa', 4, 69.90, 4),
+	('Costela Bovina', 4, 59.90, 4),
+	('Fraldinha Grelhada', 4, 54.90, 4),
+	('Espetinho de Alcatra', 4, 29.90, 4),
+	('Contra-filé com Fritas', 4, 49.90, 4),
+
+	-- restaurante 5: Veggie Life
+	('Hambúrguer de Grão-de-Bico', 5, 29.90, 5),
+	('Risoto de Cogumelos', 5, 39.90, 5),
+	('Lasanha de Berinjela', 5, 34.90, 5),
+	('Bowl de Quinoa', 5, 32.90, 5),
+	('Strogonoff de Palmito', 5, 31.90, 5),
+
+	-- restaurante 6: Pizzaria Bella Napoli
+	('Pizza Margherita', 6, 45.00, 6),
+	('Pizza Calabresa', 6, 49.90, 6),
+	('Pizza Quatro Queijos', 6, 54.90, 6),
+	('Pizza Portuguesa', 6, 52.90, 6),
+	('Pizza Frango com Catupiry', 6, 53.90, 6),
+
+	-- restaurante 7: Cantinho Mineiro
+	('Feijão Tropeiro', 7, 34.90, 7),
+	('Frango com Quiabo', 7, 36.90, 7),
+	('Tutu à Mineira', 7, 32.90, 7),
+	('Costelinha com Mandioca', 7, 42.90, 7),
+	('Vaca Atolada', 7, 39.90, 7),
+
+	-- restaurante 8: Frango Crocante
+	('Frango Frito Tradicional', 8, 29.90, 8),
+	('Combo de Frango Crocante', 8, 39.90, 8),
+	('Asinhas Apimentadas', 8, 27.90, 8),
+	('Filé de Frango Empanado', 8, 31.90, 8),
+	('Frango com Batata Frita', 8, 35.90, 8),
+
+	-- restaurante 9: Maré Alta Frutos do Mar
+	('Moqueca de Peixe', 9, 59.90, 9),
+	('Camarão ao Alho e Óleo', 9, 64.90, 9),
+	('Risoto de Camarão', 9, 57.90, 9),
+	('Filé de Peixe Grelhado', 9, 45.90, 9),
+	('Lula à Dorê', 9, 42.90, 9),
+
+	-- restaurante 10: Taco Loco
+	('Taco de Carne', 10, 24.90, 10),
+	('Burrito de Frango', 10, 32.90, 10),
+	('Quesadilla de Queijo', 10, 27.90, 10),
+	('Nachos com Guacamole', 10, 29.90, 10),
+	('Chili com Carne', 10, 34.90, 10);
+
+insert into clientes (nome, telefone, email) values
+	('Ana Costa', '24998220001', 'ana@example.com'),
+	('Bruno Rocha', '24998220002', 'bruno@example.com'),
+	('Clara Dias', '24998220003', 'clara@example.com'),
+	('Diego Melo', '24998220004', 'diego@example.com'),
+	('Elisa Nunes', '24998220005', 'elisa@example.com'),
+	('Fábio Teixeira', '24998220006', 'fabio@example.com'),
+	('Gabriela Pires', '24998220007', 'gabriela@example.com'),
+	('Henrique Moura', '24998220008', 'henrique@example.com'),
+	('Isabela Freitas', '24998220009', 'isabela@example.com'),
+	('João Barros', '24998220010', 'joao@example.com');
+
+insert into enderecos (bairro, rua, numero, complemento, cliente_id) values
+	('Centro', 'Rua do Imperador', '500', 'ap 201', 1),
+	('Quitandinha', 'Rua General Rondon', '45', NULL, 2),
+	('Valparaíso', 'Rua Teresa', '900', 'casa 2', 3),
+	('Itaipava', 'Estrada União e Indústria', '1200', NULL, 4),
+	('Mosela', 'Rua Mosela', '80', NULL, 5),
+	('Centro', 'Rua Paulo Barbosa', '150', 'ap 302', 6),
+	('Alto da Serra', 'Rua Teresa', '1500', NULL, 7),
+	('Centro', 'Rua 16 de Março', '200', 'sala 4', 8),
+	('Quitandinha', 'Rua General Rondon', '310', NULL, 9),
+	('Valparaíso', 'Rua Teresa', '610', 'ap 101', 10);
+
 -- consultas (c1 a c8 + view + indice)
 
 -- desafio final
