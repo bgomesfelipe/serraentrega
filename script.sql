@@ -283,6 +283,18 @@ insert into pratos (nome, categoria_id, preco_atual, restaurante_id) values
 	('Nachos com Guacamole', 10, 29.90, 10),
 	('Chili com Carne', 10, 34.90, 10);
 
+insert into entregadores (nome, telefone, disponivel) values
+	('Carlos Eduardo Silva', '24999110001', true),
+	('Marcos Vinícius Lopes', '24999110002', true),
+	('Rafael Almeida', '24999110003', true),
+	('Thiago Monteiro', '24999110004', true),
+	('Lucas Ferreira', '24999110005', true),
+	('Pedro Henrique Costa', '24999110006', true),
+	('André Luiz Ramos', '24999110007', true),
+	('Felipe Araujo', '24999110008', true),
+	('Gustavo Cardoso', '24999110009', true),
+	('Rodrigo Batista', '24999110010', true);
+
 insert into clientes (nome, telefone, email) values
 	('Ana Costa', '24998220001', 'ana@example.com'),
 	('Bruno Rocha', '24998220002', 'bruno@example.com'),
@@ -306,6 +318,142 @@ insert into enderecos (bairro, rua, numero, complemento, cliente_id) values
 	('Centro', 'Rua 16 de Março', '200', 'sala 4', 8),
 	('Quitandinha', 'Rua General Rondon', '310', NULL, 9),
 	('Valparaíso', 'Rua Teresa', '610', 'ap 101', 10);
+
+insert into pedidos (entregador_id, endereco_id, restaurante_id, tarifa, status) values
+	-- entregues (ids 1 a 24)
+	(1, 1, 4, 5.00, 'entregue'),
+	(2, 2, 7, 7.00, 'entregue'),
+	(3, 3, 10, 8.00, 'entregue'),
+	(4, 4, 3, 12.00, 'entregue'),
+	(5, 5, 6, 6.00, 'entregue'),
+	(1, 6, 9, 5.00, 'entregue'),
+	(2, 7, 2, 9.00, 'entregue'),
+	(3, 8, 5, 5.00, 'entregue'),
+	(4, 9, 8, 7.00, 'entregue'),
+	(5, 10, 1, 8.00, 'entregue'),
+	(1, 1, 5, 5.00, 'entregue'),
+	(2, 2, 8, 7.00, 'entregue'),
+	(3, 3, 1, 8.00, 'entregue'),
+	(4, 4, 4, 12.00, 'entregue'),
+	(5, 5, 7, 6.00, 'entregue'),
+	(1, 6, 10, 5.00, 'entregue'),
+	(2, 7, 3, 9.00, 'entregue'),
+	(3, 8, 6, 5.00, 'entregue'),
+	(4, 9, 9, 7.00, 'entregue'),
+	(5, 10, 2, 8.00, 'entregue'),
+	(1, 1, 1, 5.00, 'entregue'),
+	(2, 2, 2, 7.00, 'entregue'),
+	(3, 3, 3, 8.00, 'entregue'),
+	(4, 4, 9, 12.00, 'entregue'),
+
+	-- cancelados (25 a 27)
+	(NULL, 5, 5, 6.00, 'cancelado'),
+	(NULL, 6, 6, 5.00, 'cancelado'),
+	(1, 7, 7, 9.00, 'cancelado'),
+
+	-- a caminho (28 a 30)
+	(6, 8, 8, 5.00, 'a caminho'),
+	(7, 9, 9, 7.00, 'a caminho'),
+	(8, 10, 10, 8.00, 'a caminho'),
+
+	-- em preparo (31 a 33)
+	(9, 1, 1, 5.00, 'em preparo'),
+	(10, 2, 2, 7.00, 'em preparo'),
+	(NULL, 3, 4, 8.00, 'em preparo'),
+
+	-- recebidos, ainda sem entregador (34 e 35)
+	(NULL, 4, 6, 12.00, 'recebido'),
+	(NULL, 1, 3, 5.00, 'recebido');
+
+-- entregadores ocupados com pedidos em andamento
+update entregadores set disponivel = false where id in (6, 7, 8, 9, 10);
+
+-- cada pedido so tem pratos do proprio restaurante
+insert into pratos_pedidos (prato_id, pedido_id, preco_unitario, quantidade) values
+	(16, 1, 69.90, 1),
+	(19, 1, 29.90, 2),
+	(31, 2, 34.90, 2),
+	(46, 3, 24.90, 3),
+	(49, 3, 29.90, 1),
+	(12, 4, 59.90, 1),
+	(13, 4, 32.90, 1),
+	(26, 5, 45.00, 1),
+	(27, 5, 49.90, 1),
+	(41, 6, 59.90, 1),
+	(7, 7, 36.90, 2),
+	(22, 8, 39.90, 1),
+	(24, 8, 32.90, 1),
+	(37, 9, 39.90, 1),
+	(38, 9, 27.90, 2),
+	(2, 10, 39.90, 2),
+	(5, 10, 42.90, 1),
+	(21, 11, 29.90, 2),
+	(36, 12, 29.90, 1),
+	(40, 12, 35.90, 1),
+	(1, 13, 32.90, 2),
+	(2, 13, 39.90, 1),
+	(16, 14, 69.90, 2),
+	(20, 14, 49.90, 1),
+	(32, 15, 36.90, 1),
+	(34, 15, 42.90, 1),
+	(47, 16, 32.90, 2),
+	(11, 17, 28.90, 2),
+	(15, 17, 34.90, 1),
+	(29, 18, 52.90, 1),
+	(42, 19, 64.90, 1),
+	(43, 19, 57.90, 1),
+	(6, 20, 29.90, 1),
+	(8, 20, 39.90, 1),
+	(2, 21, 39.90, 1),
+	(7, 22, 36.90, 1),
+	(8, 22, 39.90, 2),
+	(12, 23, 59.90, 1),
+	(13, 23, 32.90, 1),
+	(14, 23, 39.90, 1),
+	(41, 24, 59.90, 2),
+	(44, 24, 45.90, 1),
+	(23, 25, 34.90, 1),
+	(27, 26, 49.90, 2),
+	(31, 27, 34.90, 1),
+	(35, 27, 39.90, 1),
+	(37, 28, 39.90, 1),
+	(42, 29, 64.90, 1),
+	(45, 29, 42.90, 1),
+	(47, 30, 32.90, 1),
+	(48, 30, 27.90, 2),
+	(2, 31, 39.90, 1),
+	(4, 31, 34.90, 1),
+	(7, 32, 36.90, 2),
+	(10, 32, 33.90, 1),
+	(16, 33, 69.90, 1),
+	(17, 33, 59.90, 1),
+	(28, 34, 54.90, 1),
+	(30, 34, 53.90, 1),
+	(11, 35, 28.90, 3);
+
+-- so pedidos entregues sao avaliados, sempre pelo cliente que fez o pedido
+insert into avaliacoes (pedido_id, cliente_id, valor) values
+	(1, 1, 5),
+	(2, 2, 4),
+	(3, 3, 5),
+	(4, 4, 3),
+	(5, 5, 4),
+	(6, 6, 5),
+	(7, 7, 2),
+	(8, 8, 4),
+	(9, 9, 5),
+	(10, 10, 3),
+	(11, 1, 5),
+	(12, 2, 4),
+	(13, 3, 5),
+	(14, 4, 1),
+	(15, 5, 4),
+	(16, 6, 3),
+	(17, 7, 5),
+	(18, 8, 4),
+	(19, 9, 2),
+	(21, 1, 5),
+	(23, 3, 4);
 
 -- consultas (c1 a c8 + view + indice)
 
